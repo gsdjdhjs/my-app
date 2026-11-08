@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and daily planning preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "dailyTargetTasks": { "type": "integer", "description": "Target number of completed tasks per day" },
+        "wakeUpTime": { "type": "string", "description": "Preferred wake up time (HH:mm)" },
+        "bedTime": { "type": "string", "description": "Preferred bed time (HH:mm)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Document creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Document last updated server timestamp" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "A scheduled or planned task for the day",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "title": { "type": "string", "description": "Task title" },
+        "description": { "type": "string", "description": "Optional notes or details" },
+        "date": { "type": "string", "description": "Date in YYYY-MM-DD format" },
+        "timeBlock": { "type": "string", "enum": ["morning", "afternoon", "evening", "night"], "description": "Part of the day" },
+        "startTime": { "type": "string", "description": "Optional start time in HH:mm" },
+        "durationMinutes": { "type": "integer", "description": "Estimated duration in minutes" },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"], "description": "Priority level" },
+        "category": { "type": "string", "enum": ["work", "study", "health", "personal", "spiritual", "other"], "description": "Category" },
+        "completed": { "type": "boolean", "description": "Completion status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "title", "date", "timeBlock", "priority", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Daily habit or routine item tracked over time",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "title": { "type": "string", "description": "Habit title" },
+        "icon": { "type": "string", "description": "Icon identifier or emoji" },
+        "category": { "type": "string", "description": "Category label" },
+        "completedDates": { "type": "array", "description": "List of YYYY-MM-DD dates where this habit was completed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["userId", "title", "completedDates", "createdAt", "updatedAt"]
+    },
+    "DayNote": {
+      "title": "DayNote",
+      "description": "Daily reflection, top 3 priorities, mood, and water intake",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "date": { "type": "string", "description": "Date in YYYY-MM-DD format" },
+        "topPriorities": { "type": "array", "description": "List of top 3 daily priorities" },
+        "reflection": { "type": "string", "description": "Daily review or gratitude note" },
+        "mood": { "type": "string", "enum": ["great", "good", "neutral", "tired"], "description": "Mood for the day" },
+        "waterGlasses": { "type": "integer", "description": "Number of water glasses logged" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["userId", "date", "topPriorities", "waterGlasses", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile and settings"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "DailyTask",
+      "description": "User's daily scheduled tasks"
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "User's daily habits and routines"
+    },
+    "/users/{userId}/day_notes/{noteId}": {
+      "schema": "DayNote",
+      "description": "User's day notes, reflection, and priorities"
+    }
+  }
+}

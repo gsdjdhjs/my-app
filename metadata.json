@@ -1,0 +1,6 @@
+{
+  "name": "يومي",
+  "description": "تطبيق لتنظيم اليوم والمهام والروتين اليومي وإدارة الوقت باللغتين العربية والإنجليزية (Day Planner & Routine Organizer)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

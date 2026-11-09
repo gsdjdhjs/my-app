@@ -213,4 +213,28 @@ object AppStrings {
         "تسجيل الدخول للمزامنة السحابية"
     else
         "Sign in for Cloud Sync"
+
+    // Alarm Strings
+    fun alarmsTitle(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "المنبهات والتذكيرات" else "Alarms & Reminders"
+    fun alarmSubtitle(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "منبه مخصص لجهاز Samsung A01 Core" else "Customized for Samsung A01 Core"
+    fun addAlarm(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "منبه جديد" else "New Alarm"
+    fun alarmLabel(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "عنوان المنبه" else "Alarm Label"
+    fun alarmTime(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "الوقت" else "Time"
+    fun alarmSound(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "النغمة المخصصة" else "Custom Ringtone"
+    fun pickSound(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "اختيار نغمة" else "Pick Sound"
+    fun alarmVibrate(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "الاهتزاز" else "Vibrate"
+    fun samsungOptimizationBadge(lang: AppLanguage) = if (lang == AppLanguage.ARABIC)
+        "وضع تحسين Samsung A01 Core (إيقاظ الشاشة وقفل البطارية)"
+    else
+        "Samsung A01 Core Optimized (Screen Wake & Low RAM Guard)"
+    fun exactAlarmWarning(lang: AppLanguage) = if (lang == AppLanguage.ARABIC)
+        "تنبيه: لضمان عمل المنبه بدقة أثناء قفل الشاشة على أجهزة سامسونج، يرجى تفعيل إذن المنبه الدقيق."
+    else
+        "Note: To ensure exact alarm ringing while screen is off on Samsung, please enable exact alarm permission."
+    fun grantPermission(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "تفعيل الإذن" else "Grant Permission"
+    fun testAlarmNow(lang: AppLanguage) = if (lang == AppLanguage.ARABIC) "اختبار الرنين الآن" else "Test Alarm Ringing"
+    fun noAlarmsYet(lang: AppLanguage) = if (lang == AppLanguage.ARABIC)
+        "لا توجد منبهات مضافة بعد. اضغط على (+ منبه جديد) لضبط منبه ليومك!"
+    else
+        "No alarms set yet. Tap (+ New Alarm) to schedule a wakeup or reminder!"
 }

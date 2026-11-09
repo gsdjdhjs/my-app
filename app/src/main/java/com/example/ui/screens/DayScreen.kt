@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.AlarmOn
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDone
@@ -34,6 +36,8 @@ import androidx.compose.material.icons.filled.Mood
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Today
+import com.example.alarm.AlarmManagerBottomSheet
+import com.example.alarm.AlarmStorage
 import com.example.ui.version.VersionHistoryBottomSheet
 import com.example.ui.version.VersionManager
 import androidx.compose.material3.AlertDialog
@@ -120,6 +124,9 @@ fun DayScreen(
     var showReflectionDialog by remember { mutableStateOf(false) }
     var showSignOutConfirmDialog by remember { mutableStateOf(false) }
     var showVersionSheet by remember { mutableStateOf(false) }
+    var showAlarmSheet by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val alarmStorage = remember { AlarmStorage(context) }
 
     val currentDayNote = (dayNoteState as? UiState.Success)?.data
     val allTasks = (tasksState as? UiState.Success)?.data ?: emptyList()
@@ -170,6 +177,18 @@ fun DayScreen(
                     }
                 },
                 actions = {
+                    // Alarm / Clock Button (Customized for Samsung A01 Core)
+                    IconButton(
+                        onClick = { showAlarmSheet = true },
+                        modifier = Modifier.testTag("open_alarms_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Alarm,
+                            contentDescription = AppStrings.alarmsTitle(language),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
                     // Minimal clickable version chip
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -652,6 +671,14 @@ fun DayScreen(
     if (showVersionSheet) {
         VersionHistoryBottomSheet(
             onDismiss = { showVersionSheet = false }
+        )
+    }
+
+    // Samsung A01 Core Customized Alarm BottomSheet
+    if (showAlarmSheet) {
+        AlarmManagerBottomSheet(
+            alarmStorage = alarmStorage,
+            onDismiss = { showAlarmSheet = false }
         )
     }
 }

@@ -32,6 +32,10 @@ jobs:
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           fi
+          if [ ! -f app/google-services.json ] || ! grep -q '"client_type": 3' app/google-services.json; then
+            mkdir -p app/src/main/res/values
+            printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <string name="default_web_client_id" translatable="false">placeholder</string>' '</resources>' > app/src/main/res/values/google_services_fallback.xml
+          fi
           if [ -n "$GEMINI_API_KEY" ]; then
             printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > .env
           fi
